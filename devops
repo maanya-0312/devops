@@ -1,0 +1,163 @@
+Task 1 — Setup Git & GitHub
+Github: 
+Email: mendonmaanya03@gmail.com
+Username: maanya-0312
+Password: Maanyamendon@03
+
+git --version
+Step 1.2 — Create GitHub account Go to github.com → Sign up (if not done already)
+Step 1.3 — Create a new repo on GitHub
+Go to GitHub → click "New" (green button)
+Name it: DEMO_GitHub_90 (replace 90 with your roll number)
+Keep it Public
+Check "Add a README file"
+Click "Create repository"
+Step 1.4 — Clone it to your local machine
+git clone https://github.com/YourUsername/DEMO_GitHub_90.git
+Task 2 — Configure Git Locally
+git config --global user.name "Maanya Mendon"
+git config --global user.email "your-email@example.com"
+git config --list
+Task 3 — Basic Git Commands & File Tracking
+Step 3.1 — Navigate into your cloned folder
+cd DEMO_GitHub_90
+Step 3.2 — Create ReadMe.md with content
+echo "This is my DevOps practical by Maanya Mendon" > ReadMe.md
+Step 3.3 — Check status
+git status
+Step 3.4 — Add to staging area
+git add ReadMe.md
+Step 3.5 — Commit with message
+git commit -m "Added ReadMe file"
+Step 3.6 — Push to GitHub
+git push origin main
+Task 4 — Creating & Managing Branches
+Step 4.1 — Create and switch to new branch
+git checkout -b feature1
+Step 4.2 — Create feature1.txt
+echo "This is feature 1 content" > feature1.txt
+Step 4.3 — Add the file
+git add feature1.txt
+Step 4.4 — Commit
+git commit -m "Added feature1.txt"
+Step 4.5 — Switch back to main
+git checkout main
+Step 4.6 — Merge feature1 into main
+git merge feature1
+Step 4.7 — Delete the branch
+git branch -d feature1
+Step 4.8 — Push to GitHub
+git push origin main
+Task 5 — Collaborating with GitHub
+Step 5.1 — Clone the given repo
+git clone https://github.com/Aayush11102004/Demo_Github_174.git
+cd Demo_Github_174
+git checkout -b feature2
+Step 5.3 — Make some changes
+echo "Feature 2 changes by Maanya" > feature2.txt
+git add feature2.txt
+git commit -m "Added feature2.txt"
+Step 5.4 — Push the branch
+git push -u origin feature2
+Task 6 — Undoing Changes
+Step 6.1 — Make a change and stage it
+echo "Some wrong content" >> ReadMe.md 
+git status 
+git add ReadMe.md
+git reset ReadMe.md
+git add ReadMe.md 
+git commit -m "Wrong commit" 
+git reset HEAD~1
+git log
+Press q to exit the log ← very important!
+
+#Gitlab
+Steps to Create GitLab Repository:
+Go to https://gitlab.com and Login
+Click New Project → Create Blank Project
+Fill in Project name: gitlab-devops-90 and Visibility: Public
+Click Create Project
+Step 2.1 — Generate SSH key
+ssh-keygen -t ed25519 -C "your-email@example.com"
+Step 2.2 — View your public key (copy this)
+cat ~/.ssh/id_ed25519.pub
+Step 2.3 — Add key to GitLab
+GitLab → click your Profile Picture (top right) → Preferences
+Left sidebar → SSH Keys
+Paste the copied key in the "Key" box
+Title: My Laptop
+Click "Add Key"
+Step 2.4 — Test SSH connection
+ssh -T git@gitlab.com
+git clone git@gitlab.com:maanya-0312/gitlab-devops-90.git
+cd gitlab-devops-90
+git checkout -b login-feature
+echo "<html><body><h1>Login Page</h1></body></html>" > index.html
+git add index.html
+git commit -m "Added index.html for login feature"
+git push origin login-feature
+Step 4: Merge Request
+A merge request was created to merge changes from the login-feature branch into the main branch.
+Steps to Create Merge Request:
+Go to GitLab project
+Click Merge Requests → New Merge Request
+Select Source: login-feature and Target: main
+Click Create Merge Request
+Review the changes and click Merge
+Step 5: CI/CD Pipeline Execution
+A .gitlab-ci.yml file was created to define a simple pipeline. The pipeline was executed successfully using GitLab CI/CD.
+git checkout main
+git pull origin main
+cat > .gitlab-ci.yml << 'EOF'
+stages:
+  - build
+
+build-job:
+  stage: build
+  script:
+    - echo "Pipeline is running successfully!"
+EOF
+git add .gitlab-ci.yml
+git commit -m "Added CI/CD pipeline config"
+git push origin main
+Steps to view pipeline:
+Go to GitLab project
+Click Build → Pipelines
+Pipeline runs automatically and shows Passed (green)
+Step 6: Cherry-Pick Operation
+A commit was selected from the commit history and applied to the main branch using the cherry-pick command.
+Commands executed:
+git checkout main
+git pull origin main --rebase
+git log --oneline
+git cherry-pick <commit-id>
+git push origin main
+
+Jenkins
+java -version
+Step 1 — Download Java
+Open Chrome and go to:
+https://www.oracle.com/java/technologies/downloads/#java17-windows
+cd Downloads java -jar jenkins.war --httpPort=8080
+> ⚠️ If jenkins.war is not downloaded yet, download it now from Chrome: 
+> ``` 
+> https://www.jenkins.io/download/
+http://localhost:8080
+Step 3 — Create a Freestyle Job
+Click "New Item"
+Enter name: CreateFileJob
+Select "Freestyle project"
+Click OK
+Step 4 — Add Build Step
+Scroll down to "Build Steps"
+Click "Add build step" → select "Execute Windows batch command"
+Paste this in the box:
+
+mkdir C:\Users\mendo\jenkins-output 
+echo Hello! This file was created by Jenkins Build Job. > C:\Users\mendo\jenkins-output\output.txt 
+echo Created successfully! 
+type C:\Users\mendo\jenkins-output\output.txt
+
+7. Click **Save** 
+8. Click **"Build Now"** 
+9. Click the build number → **"Console Output"**
